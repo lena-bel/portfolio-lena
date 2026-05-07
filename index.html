@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lena Bel | Digital Architect & IT Girl</title>
+    
+    <!-- Sophisticated Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --dark: #121212;
+            --surface: #1a1a1a;
+            --champagne: #f7e7ce;
+            --blush: #ffb7c5;
+            --text: #ffffff;
+            --text-dim: #b0b0b0;
+            --accent: #d4af37; /* Metallic Gold */
+            --transition: all 0.5s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--dark);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .nav-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+        }
+
+        /* --- Layout --- */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section { padding: 10rem 0; }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 2rem 0;
+            z-index: 1000;
+            background: rgba(18, 18, 18, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-size: 2rem;
+            text-decoration: none;
+            color: var(--champagne);
+            letter-spacing: 2px;
+        }
+
+        .nav-links { display: flex; gap: 3rem; }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dim);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover { color: var(--blush); }
+
+        /* --- Hero: IT Girl Confident --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: clamp(4rem, 12vw, 8rem);
+            line-height: 0.9;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .hero h1 span {
+            display: block;
+            color: var(--champagne);
+            padding-left: 2rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-dim);
+            max-width: 500px;
+            margin-bottom: 3rem;
+            font-weight: 300;
+            border-left: 1px solid var(--accent);
+            padding-left: 1.5rem;
+        }
+
+        /* --- Decorative Elements --- */
+        .glow-orb {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 183, 197, 0.1) 0%, transparent 70%);
+            top: -200px;
+            right: -100px;
+            z-index: 1;
+        }
+
+        /* --- Buttons --- */
+        .btn {
+            padding: 1rem 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: var(--transition);
+            border: 1px solid var(--accent);
+        }
+
+        .btn-gold {
+            background: var(--accent);
+            color: var(--dark);
+        }
+
+        .btn-gold:hover {
+            background: transparent;
+            color: var(--accent);
+            transform: scale(1.05);
+        }
+
+        /* --- Project Grid (GitHub Data) --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 3rem;
+        }
+
+        .project-card {
+            background: var(--surface);
+            padding: 3rem;
+            border: 1px solid rgba(255,255,255,0.03);
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .project-card:hover {
+            border-color: var(--blush);
+            transform: translateY(-10px);
+        }
+
+        .project-num {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            opacity: 0.05;
+            font-style: italic;
+        }
+
+        .project-lang {
+            font-size: 0.7rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .project-card h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--champagne);
+        }
+
+        .project-card p {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            min-height: 3em;
+        }
+
+        /* --- Sections Titles --- */
+        .section-header {
+            margin-bottom: 6rem;
+            text-align: center;
+        }
+
+        .section-header h2 {
+            font-size: 4rem;
+            font-style: italic;
+        }
+
+        /* --- Contact --- */
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .form-box {
+            background: var(--surface);
+            padding: 4rem;
+            border: 1px solid rgba(255,255,255,0.03);
+        }
+
+        .input-group {
+            margin-bottom: 2rem;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-dim);
+            margin-bottom: 0.8rem;
+        }
+
+        .input-group input, .input-group textarea {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            color: white;
+            padding: 0.5rem 0;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .input-group input:focus, .input-group textarea:focus {
+            border-bottom-color: var(--blush);
+            outline: none;
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 5rem 0;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            text-align: center;
+        }
+
+        /* --- Reveal Animations --- */
+        [data-reveal] {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1.2s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+
+        [data-reveal].visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 4rem; }
+            .contact-layout { grid-template-columns: 1fr; }
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glow-orb"></div>
+
+    <nav>
+        <div class="container">
+            <a href="#" class="nav-logo">LENA BEL.</a>
+            <div class="nav-links">
+                <a href="#solutions">Solutions</a>
+                <a href="#projects">Réalisations</a>
+                <a href="#about">Expertise</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 data-reveal>Le Design <span>qui vend.</span></h1>
+                <p data-reveal>Je crée des sites web haute performance qui captivent vos visiteurs et boostent votre chiffre d'affaires. L'élégance du design alliée à la puissance du code.</p>
+                <div data-reveal>
+                    <a href="#contact" class="btn btn-gold">Lancer mon projet</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Services / Solutions -->
+    <section id="solutions" style="background: #0d0d0d;">
+        <div class="container">
+            <div class="section-header" data-reveal>
+                <h2>Mes Solutions.</h2>
+                <p style="color: var(--text-dim);">Un accompagnement complet pour votre succès digital.</p>
+            </div>
+            <div class="grid">
+                <div class="card" style="background: var(--surface); padding: 3rem; border: 1px solid rgba(255,255,255,0.03);" data-reveal>
+                    <h3 style="color: var(--accent); margin-bottom: 1rem;">Sites Vitrines</h3>
+                    <p style="color: var(--text-dim);">Une présence en ligne élégante et professionnelle pour affirmer votre image de marque et attirer de nouveaux prospects.</p>
+                </div>
+                <div class="card" style="background: var(--surface); padding: 3rem; border: 1px solid rgba(255,255,255,0.03);" data-reveal>
+                    <h3 style="color: var(--accent); margin-bottom: 1rem;">E-Commerce</h3>
+                    <p style="color: var(--text-dim);">Des boutiques en ligne fluides et sécurisées, conçues pour offrir une expérience d'achat irréprochable et maximiser vos ventes.</p>
+                </div>
+                <div class="card" style="background: var(--surface); padding: 3rem; border: 1px solid rgba(255,255,255,0.03);" data-reveal>
+                    <h3 style="color: var(--accent); margin-bottom: 1rem;">Web Apps</h3>
+                    <p style="color: var(--text-dim);">Des solutions sur mesure avec Vue.js pour digitaliser vos processus métier et offrir des outils performants à vos utilisateurs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+            <div class="section-header" data-reveal>
+                <h2>Dernières Réalisations.</h2>
+                <p style="color: var(--text-dim);">Une sélection de projets conçus pour la performance et l'expérience utilisateur.</p>
+            </div>
+            
+            <div class="grid" id="github-projects">
+                <!-- Project 1: EasyPeasyFrance -->
+                <div class="project-card" data-reveal>
+                    <div class="project-num">01</div>
+                    <span class="project-lang">PHP / Business</span>
+                    <h3>EasyPeasyFrance</h3>
+                    <p>Plateforme de services professionnels avec une architecture robuste pour faciliter les démarches en France.</p>
+                    <a href="https://easypeasyfrance.fr/" target="_blank" style="color: var(--blush); text-decoration: none; font-size: 0.75rem; letter-spacing: 2px; font-weight: 600;">VISITER LE SITE &rarr;</a>
+                </div>
+
+                <!-- Project 2: Mujomba Isolation -->
+                <div class="project-card" data-reveal>
+                    <div class="project-num">02</div>
+                    <span class="project-lang">Web Design / Vitrine</span>
+                    <h3>Mujomba Isolation</h3>
+                    <p>Site vitrine optimisé pour un expert en isolation, conçu pour maximiser la prise de contact et la visibilité locale.</p>
+                    <a href="https://mujomba-isolation.vercel.app/index.html" target="_blank" style="color: var(--blush); text-decoration: none; font-size: 0.75rem; letter-spacing: 2px; font-weight: 600;">VISITER LE SITE &rarr;</a>
+                </div>
+
+                <!-- Project 3: Algorithm Visualizer -->
+                <div class="project-card" data-reveal>
+                    <div class="project-num">03</div>
+                    <span class="project-lang">JavaScript / Logic</span>
+                    <h3>Algorithm Visualizer</h3>
+                    <p>Outil interactif de visualisation d'algorithmes complexes, démontrant une maîtrise pointue de la logique de programmation.</p>
+                    <a href="https://algorithm-visualizer-ten-mu.vercel.app/" target="_blank" style="color: var(--blush); text-decoration: none; font-size: 0.75rem; letter-spacing: 2px; font-weight: 600;">VOIR LA DÉMO &rarr;</a>
+                </div>
+
+                <!-- Project 4: My Lovely Coffee -->
+                <div class="project-card" data-reveal>
+                    <div class="project-num">04</div>
+                    <span class="project-lang">HTML / CSS / Design</span>
+                    <h3>My Lovely Coffee</h3>
+                    <p>Interface immersive pour une marque de café premium, mettant l'accent sur l'esthétique et le storytelling visuel.</p>
+                    <a href="https://my-lovely-coffee.vercel.app/" target="_blank" style="color: var(--blush); text-decoration: none; font-size: 0.75rem; letter-spacing: 2px; font-weight: 600;">VOIR LE DESIGN &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" style="background: #0d0d0d;">
+        <div class="container">
+            <div class="contact-layout">
+                <div data-reveal>
+                    <h2 style="font-size: 4rem; margin-bottom: 2rem;">Pourquoi me <br><span style="color: var(--blush);">faire confiance ?</span></h2>
+                    <p style="color: var(--text-dim); margin-bottom: 2rem;">Je suis Lena Bel, développeuse web indépendante passionnée par l'équilibre parfait entre esthétique et technologie. Mon approche est simple : je ne livre pas juste un site, je construis un outil de croissance pour votre activité.</p>
+                    
+                    <div style="margin-bottom: 3rem;">
+                        <h4 style="color: var(--accent); margin-bottom: 1rem;">Mon Processus :</h4>
+                        <p style="color: var(--text-dim); font-size: 0.9rem; margin-bottom: 0.5rem;"><strong>1. Stratégie :</strong> Comprendre vos objectifs business.</p>
+                        <p style="color: var(--text-dim); font-size: 0.9rem; margin-bottom: 0.5rem;"><strong>2. Design :</strong> Créer une interface qui captive.</p>
+                        <p style="color: var(--text-dim); font-size: 0.9rem; margin-bottom: 0.5rem;"><strong>3. Développement :</strong> Un code propre et performant.</p>
+                        <p style="color: var(--text-dim); font-size: 0.9rem; margin-bottom: 0.5rem;"><strong>4. Lancement :</strong> Optimisation et mise en ligne.</p>
+                    </div>
+
+                    <div style="display: flex; gap: 2rem;">
+                        <div>
+                            <h4 style="color: var(--accent);">Vue.js 3</h4>
+                            <p style="font-size: 0.8rem; color: var(--text-dim);">Expertise Frontend</p>
+                        </div>
+                        <div>
+                            <h4 style="color: var(--accent);">Responsive</h4>
+                            <p style="font-size: 0.8rem; color: var(--text-dim);">Mobile-First</p>
+                        </div>
+                        <div>
+                            <h4 style="color: var(--accent);">SEO</h4>
+                            <p style="font-size: 0.8rem; color: var(--text-dim);">Visibilité Maximale</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card" style="height: 500px; display: flex; align-items: center; justify-content: center;" data-reveal>
+                    <i class="fas fa-gem" style="font-size: 10rem; color: var(--accent); opacity: 0.1;"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <div class="contact-layout">
+                <div data-reveal>
+                    <h2 style="font-size: 5rem; line-height: 1;">Prêt à passer <br><span style="color: var(--blush);">au niveau supérieur ?</span></h2>
+                    <p style="margin-top: 2rem; color: var(--text-dim);">Vous avez un projet en tête ou une idée à concrétiser ? Parlons-en. Je vous recontacte sous 24h pour discuter de vos besoins et vous proposer un devis personnalisé.</p>
+                </div>
+                <div class="form-box" data-reveal>
+                    <form onsubmit="event.preventDefault(); alert('Merci ! Je reviens vers vous très vite pour discuter de votre projet.');">
+                        <div class="input-group">
+                            <label>Nom & Prénom</label>
+                            <input type="text" placeholder="Votre nom" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Email Professionnel</label>
+                            <input type="email" placeholder="email@exemple.com" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Votre Projet</label>
+                            <textarea rows="3" placeholder="Parlez-moi de votre vision..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-gold" style="width: 100%;">Envoyer ma demande</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p style="color: var(--text-dim); font-size: 0.8rem; letter-spacing: 2px;">&copy; 2026 LENA BEL. DESIGNED FOR EXCELLENCE.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Intersection Observer for Reveal
+        function initReveal() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
+        }
+
+        window.onload = () => {
+            initReveal();
+        };
+    </script>
+</body>
+</html>
